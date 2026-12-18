@@ -16,7 +16,7 @@ index.html                 신청 페이지 한 장
 assets/css/style.css       디자인 (맨 위 :root 가 새벽 하늘 색)
 assets/js/app.js           입력 검사 · 사진 축소 · 전송
 assets/js/snow.js          내리는 눈
-assets/img/cookie.*        포춘쿠키 그림 (tools/cookie.svg 를 tools/make_cookie.py 로 그림)
+assets/img/cookie.*        포춘쿠키 (tools/cookie-source.webp 를 tools/make_cookie.py 로 잘라 손그림처럼 칠함)
 assets/img/title.png       제목 그림, Cormorant Garamond Italic (tools/make_title.py)
 assets/img/og.jpg          공유 미리보기, touch-icon.png (tools/make_share_images.py)
 assets/font/               Julius Sans One, 나눔명조 (페이지 글자만 담은 서브셋)
@@ -51,13 +51,13 @@ python3 tools/build-fonts.py
 
 ```
 python3 -m pip install pillow numpy fonttools brotli
-python3 tools/make_cookie.py <CormorantGaramond-Italic[wght].ttf>   # 크롬 headless 로 그림
+python3 tools/make_cookie.py
 python3 tools/make_title.py <CormorantGaramond-Italic[wght].ttf>   # Google Fonts 에서 받기
 python3 tools/make_share_images.py
 ```
 
-포춘쿠키는 `tools/cookie.svg` 에 직접 그린 팩맨 모양 그림입니다. 쪽지 글씨만 제목과 같은
-Cormorant Garamond Italic 을 씁니다. (예전 엽서·사진 쿠키 버전은 git 기록에 있습니다.)
+포춘쿠키는 `tools/cookie-source.webp`(배경이 투명한 사진)를 잘라
+`tools/paint_cookie.py` 로 손그림처럼 칠해서 씁니다. (다른 버전은 git 기록에 있습니다.)
 
 ## 폰트
 
