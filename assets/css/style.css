@@ -294,7 +294,7 @@ a:hover { color: var(--lamp-hi); }
 /* 가장자리가 투명한 그림이라, 네모를 따라가는 box-shadow 대신
    알파를 따라가는 그림자를 씁니다. 찢어진 틈으로 그림자가 비치지 않습니다. */
 .invite__art {
-  width: min(330px, 86%);
+  width: min(210px, 56%);
   margin: 22px auto 0;
   filter: drop-shadow(0 18px 34px rgba(5, 3, 16, .58));
 }

@@ -56,7 +56,8 @@ python3 tools/make_title.py <CormorantGaramond-Italic[wght].ttf>   # Google Font
 python3 tools/make_share_images.py
 ```
 
-포춘쿠키는 `tools/cookie-source.webp`(배경이 투명한 사진)를 잘라서 씁니다.
+포춘쿠키는 `tools/cookie-source.webp`(배경이 투명한 사진)를 잘라
+`tools/paint_cookie.py` 로 손그림처럼 칠해서 씁니다.
 (예전 찢어진 엽서·그린 쿠키 버전은 git 기록에 있습니다.)
 
 ## 폰트
