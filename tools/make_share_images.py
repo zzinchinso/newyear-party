@@ -25,9 +25,13 @@ og = dawn(1200, 630)
 title = Image.open('assets/img/title.png')
 t = title.resize((470, int(470 * title.height / title.width)), Image.LANCZOS)
 og.alpha_composite(t, ((1200 - t.width) // 2, 40))
-card = Image.open('assets/img/cookie.png').convert('RGBA')   # 그림자·빛은 그림 안에 들어 있습니다
-c = card.resize((720, int(720 * card.height / card.width)), Image.LANCZOS)
-og.alpha_composite(c, ((1200 - c.width) // 2, 186))
+card = Image.open('assets/img/cookie.png').convert('RGBA')
+c = card.resize((700, int(700 * card.height / card.width)), Image.LANCZOS)
+x, y = (1200 - c.width) // 2, 212
+sh = Image.new('RGBA', og.size, (0, 0, 0, 0))
+sh.paste((20, 10, 12, 130), (x + 4, y + 16), c.split()[3])
+og.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+og.alpha_composite(c, (x, y))
 og.convert('RGB').save('assets/img/og.jpg', quality=86, progressive=True, optimize=True)
 
 S = 4
