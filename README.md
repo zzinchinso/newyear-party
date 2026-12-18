@@ -7,7 +7,7 @@
 - 페이지: https://zzinchinso.github.io/newyear-party/
 - 응답 시트: https://docs.google.com/spreadsheets/d/13TiXey9JwTDr_09FEzO9ox3K-vjhAXg7KMTJ6IAv-Ns/edit
 - Apps Script: 「신년회 파티 대기 신청서 받는 곳」 (zzinchinso.official 계정, 웹 앱으로 배포됨)
-- 미리 대기 신청하면 참가비 20% 할인, 파티가 확정되면 적어준 번호로 신청 안내를 보냅니다.
+- 미리 대기 신청하면 선착순 3명은 참가비 20%, 그다음 5명은 10% 할인, 파티가 확정되면 적어준 번호로 신청 안내를 보냅니다.
 
 ## 구성
 
