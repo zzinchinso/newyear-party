@@ -23,9 +23,9 @@ def dawn(w, h):
 
 og = dawn(1200, 630)
 title = Image.open('assets/img/title.png')
-t = title.resize((640, int(640 * title.height / title.width)), Image.LANCZOS)
-og.alpha_composite(t, ((1200 - t.width) // 2, 46))
-card = Image.open('assets/img/postcard.png').convert('RGBA')
+t = title.resize((470, int(470 * title.height / title.width)), Image.LANCZOS)
+og.alpha_composite(t, ((1200 - t.width) // 2, 40))
+card = Image.open('assets/img/postcard.webp').convert('RGBA')
 c = card.resize((640, int(640 * card.height / card.width)), Image.LANCZOS)
 sh = Image.new('RGBA', og.size, (0, 0, 0, 0))
 sh.paste((10, 8, 30, 120), ((1200 - c.width) // 2 + 6, 206 + 10), c.split()[3])

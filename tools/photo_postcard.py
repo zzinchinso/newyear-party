@@ -43,6 +43,6 @@ m = Image.fromarray((mask * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3
 m = Image.fromarray((np.array(m) > 0) & (np.array(base)[..., 3] > 200)).convert('L')
 base.paste(layer, (0, 0), m)
 a = np.array(base); a[a[..., 3] < 6] = 0; base = Image.fromarray(a, 'RGBA')
-base.quantize(256, method=Image.Quantize.FASTOCTREE).save(out, optimize=True)
+base.save(out, optimize=True)   # 사진이라 팔레트로 줄이면 하늘에 띠가 생깁니다
 base.save(os.path.splitext(out)[0] + '.webp', quality=86, method=6)
 print('saved', out, (x0, y0, bw, bh))

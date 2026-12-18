@@ -17,7 +17,7 @@ assets/css/style.css       디자인 (맨 위 :root 가 새벽 하늘 색)
 assets/js/app.js           입력 검사 · 사진 축소 · 전송
 assets/js/snow.js          내리는 눈
 assets/img/postcard.*      찢어진 겨울 엽서 (tools/photo_postcard.py 로 사진을 끼움)
-assets/img/title.png       제목 (tools/make_title.py)
+assets/img/title.png       제목 그림, Cormorant Garamond Italic (tools/make_title.py)
 assets/img/og.jpg          공유 미리보기, touch-icon.png (tools/make_share_images.py)
 assets/font/               Julius Sans One, 나눔명조 (페이지 글자만 담은 서브셋)
 apps-script/Code.gs        신청서를 시트에 넣는 코드
@@ -52,7 +52,7 @@ python3 tools/build-fonts.py
 ```
 python3 -m pip install pillow numpy fonttools brotli
 python3 tools/photo_postcard.py tools/photo-source.jpg assets/img/postcard.png
-python3 tools/make_title.py <Julius Sans One ttf>
+python3 tools/make_title.py <CormorantGaramond-Italic[wght].ttf>   # Google Fonts 에서 받기
 python3 tools/make_share_images.py
 ```
 
@@ -66,4 +66,4 @@ python3 tools/make_share_images.py
 
 ## 폰트
 
-Julius Sans One (c) Julieta Ulanovsky · 나눔명조 (c) NAVER Corporation — SIL Open Font License 1.1
+제목 Cormorant Garamond (c) Christian Thalmann · Julius Sans One (c) Julieta Ulanovsky · 나눔명조 (c) NAVER Corporation — SIL Open Font License 1.1
