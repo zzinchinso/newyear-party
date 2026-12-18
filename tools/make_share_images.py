@@ -1,5 +1,5 @@
 """공유 미리보기(og.jpg, 1200×630)와 홈 화면 아이콘(touch-icon.png, 180×180)을 만듭니다.
-새벽 하늘 바탕 위에 제목과 찢어진 엽서를 얹습니다.
+새벽 하늘 바탕 위에 제목과 포춘쿠키를 얹습니다.
   python3 tools/make_share_images.py"""
 import os
 import numpy as np
@@ -25,12 +25,9 @@ og = dawn(1200, 630)
 title = Image.open('assets/img/title.png')
 t = title.resize((470, int(470 * title.height / title.width)), Image.LANCZOS)
 og.alpha_composite(t, ((1200 - t.width) // 2, 40))
-card = Image.open('assets/img/postcard.webp').convert('RGBA')
-c = card.resize((640, int(640 * card.height / card.width)), Image.LANCZOS)
-sh = Image.new('RGBA', og.size, (0, 0, 0, 0))
-sh.paste((10, 8, 30, 120), ((1200 - c.width) // 2 + 6, 206 + 10), c.split()[3])
-og.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-og.alpha_composite(c, ((1200 - c.width) // 2, 206))
+card = Image.open('assets/img/cookie.png').convert('RGBA')   # 그림자·빛은 그림 안에 들어 있습니다
+c = card.resize((720, int(720 * card.height / card.width)), Image.LANCZOS)
+og.alpha_composite(c, ((1200 - c.width) // 2, 186))
 og.convert('RGB').save('assets/img/og.jpg', quality=86, progressive=True, optimize=True)
 
 S = 4

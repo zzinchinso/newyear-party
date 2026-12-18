@@ -16,7 +16,7 @@ index.html                 신청 페이지 한 장
 assets/css/style.css       디자인 (맨 위 :root 가 새벽 하늘 색)
 assets/js/app.js           입력 검사 · 사진 축소 · 전송
 assets/js/snow.js          내리는 눈
-assets/img/postcard.*      찢어진 겨울 엽서 (tools/photo_postcard.py 로 사진을 끼움)
+assets/img/cookie.*        포춘쿠키 그림 (tools/cookie.svg 를 tools/make_cookie.sh 로 그림)
 assets/img/title.png       제목 그림, Cormorant Garamond Italic (tools/make_title.py)
 assets/img/og.jpg          공유 미리보기, touch-icon.png (tools/make_share_images.py)
 assets/font/               Julius Sans One, 나눔명조 (페이지 글자만 담은 서브셋)
@@ -51,18 +51,13 @@ python3 tools/build-fonts.py
 
 ```
 python3 -m pip install pillow numpy fonttools brotli
-python3 tools/photo_postcard.py tools/photo-source.jpg assets/img/postcard.png
+tools/make_cookie.sh <CormorantGaramond-Italic[wght].ttf>   # 크롬 headless 로 그림
 python3 tools/make_title.py <CormorantGaramond-Italic[wght].ttf>   # Google Fonts 에서 받기
 python3 tools/make_share_images.py
 ```
 
-`tools/postcard-source.png` 는 크리스마스 엽서 원본입니다. 액자와 찢어진 가장자리는
-여기서 그대로 가져오고, 사진 자리에만 새 그림을 채웁니다.
-
-## 사진
-
-엽서 속 사진: Philipp Düsel, Unterwasser (스위스) — [Unsplash](https://unsplash.com/photos/zMxhdWSnSiY), Unsplash 라이선스.
-`tools/paint_postcard.py` 는 사진 전에 쓰던 그림 버전을 그리는 스크립트입니다.
+포춘쿠키는 `tools/cookie.svg` 에 직접 그린 그림입니다. 쪽지 글씨만 제목과 같은
+Cormorant Garamond Italic 을 씁니다. (예전 찢어진 엽서 버전은 git 기록에 있습니다.)
 
 ## 폰트
 
