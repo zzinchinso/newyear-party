@@ -10,7 +10,7 @@ rgb = Image.new('RGB', src.size, (225, 180, 120)); rgb.paste(src, mask=alpha)
 s = rgb.resize((W // 2, H // 2), Image.LANCZOS)
 s = s.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.0))
 # 2) 몇 가지 물감 색으로
-q = s.quantize(11, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+q = s.quantize(16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
 lab = np.array(q.resize((W, H), Image.NEAREST))
 wash = q.convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.4))
 a = np.array(wash).astype(float)
@@ -18,7 +18,7 @@ a = np.array(wash).astype(float)
 b = np.zeros((H, W)); b[:, 1:] += lab[:, 1:] != lab[:, :-1]; b[1:, :] += lab[1:, :] != lab[:-1, :]
 b = np.array(Image.fromarray((np.clip(b, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.6))).astype(float) / 255
 a = a * (1 - .12 * b[..., None])
-m = a.mean(); a = m + (a - m) * 1.18
+m = a.mean(); a = m + (a - m) * 1.06
 # 4) 새벽빛 톤
 g = a.mean(axis=2, keepdims=True); a = g + (a - g) * 1.0
 a = a * .94 + np.array([252, 200, 168]) * .06
