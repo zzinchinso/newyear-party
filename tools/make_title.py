@@ -1,5 +1,5 @@
 """제목 그림(assets/img/title.png)을 Cormorant Garamond Italic 으로 그립니다.
-크리스마스 제목과 같은 높이(600×190)·색. 두 줄: Lucky / New Year Party.
+한 줄: Lucky New Year Party.
 
   python3 tools/make_title.py <CormorantGaramond-Italic[wght].ttf>
 
@@ -9,10 +9,10 @@ https://fonts.google.com/specimen/Cormorant+Garamond
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, SS = 600, 190, 4
+W, H, SS = 1000, 130, 4
 COLOR = (230, 210, 184, 250)
 WEIGHT = 500
-LINES = ['Lucky', 'New Year Party']
+LINES = ['Lucky New Year Party']
 LINE_GAP = -20        # 두 줄 사이 (px). Lucky 의 y 꼬리가 아래 줄 위로 살짝 내려옵니다
 MARGIN = 6
 

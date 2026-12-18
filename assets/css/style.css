@@ -284,7 +284,7 @@ a:hover { color: var(--lamp-hi); }
 /* 제목은 글자가 아니라 건네받은 그림입니다. h1 은 그대로 두고 alt 가 읽힙니다. */
 .invite__title { margin-top: 18px; }
 .invite__title img {
-  width: min(400px, 92%);
+  width: min(460px, 94%);
   margin-inline: auto;
   filter: drop-shadow(0 0 28px rgba(255, 217, 160, .17));
 }
