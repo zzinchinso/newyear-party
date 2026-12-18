@@ -106,7 +106,7 @@
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("../font/nanum-myeongjo-page-400-4ea25d71.woff2") format("woff2");
+  src: url("../font/nanum-myeongjo-page-400-3aa30114.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: block;
@@ -114,7 +114,7 @@
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("../font/nanum-myeongjo-page-700-c9a883ec.woff2") format("woff2");
+  src: url("../font/nanum-myeongjo-page-700-3d3d4564.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: block;
@@ -402,6 +402,8 @@ a:hover { color: var(--lamp-hi); }
   letter-spacing: .02em;
   color: var(--lamp-hi);
 }
+/* 한 덩어리로 붙여 두어 줄이 구절 가운데에서 끊기지 않게 */
+.nw { white-space: nowrap; }
 .wait p {
   margin-top: 12px;
   font-size: 0.9375rem;
