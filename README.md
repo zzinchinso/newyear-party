@@ -5,6 +5,8 @@
 찢어진 엽서 속 그림을 눈 쌓인 겨울 풍경으로, 밤하늘을 해 뜨는 새벽으로 바꿨습니다.
 
 - 페이지: https://zzinchinso.github.io/newyear-party/
+- 응답 시트: https://docs.google.com/spreadsheets/d/13TiXey9JwTDr_09FEzO9ox3K-vjhAXg7KMTJ6IAv-Ns/edit
+- Apps Script: 「신년회 파티 대기 신청서 받는 곳」 (zzinchinso.official 계정, 웹 앱으로 배포됨)
 - 미리 대기 신청하면 참가비 20% 할인, 파티가 확정되면 적어준 번호로 신청 안내를 보냅니다.
 
 ## 구성
@@ -22,7 +24,7 @@ apps-script/Code.gs        신청서를 시트에 넣는 코드
 tools/                     위 그림·글꼴을 다시 만드는 스크립트
 ```
 
-## 백엔드 연결하기 (처음 한 번)
+## 백엔드 연결하기 (이미 연결됨 — 새로 만들 때만)
 
 1. https://script.google.com 에서 새 프로젝트를 만들고 `apps-script/Code.gs` 를 붙여넣기
 2. 함수 목록에서 `setup` 을 골라 실행하고 권한 허용
