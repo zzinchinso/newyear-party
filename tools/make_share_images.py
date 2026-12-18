@@ -26,7 +26,7 @@ title = Image.open('assets/img/title.png')
 t = title.resize((820, int(820 * title.height / title.width)), Image.LANCZOS)
 og.alpha_composite(t, ((1200 - t.width) // 2, 92))
 card = Image.open('assets/img/cookie.png').convert('RGBA')
-c = card.resize((600, int(600 * card.height / card.width)), Image.LANCZOS)
+c = card.resize((780, int(780 * card.height / card.width)), Image.LANCZOS)
 x, y = (1200 - c.width) // 2, 236
 sh = Image.new('RGBA', og.size, (0, 0, 0, 0))
 sh.paste((20, 10, 12, 130), (x + 4, y + 16), c.split()[3])

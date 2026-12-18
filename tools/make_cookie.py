@@ -1,5 +1,5 @@
 """tools/cookie-source.webp (배경이 투명한 포춘쿠키 사진)를 잘라 assets/img/cookie.png·webp 로 만듭니다.
-잘라낸 뒤 tools/paint_cookie.py 로 손그림처럼 칠합니다.
+잘라낸 뒤 tools/paint_cookie.py 로 손그림처럼 칠하고, 쿠키 몸통이 가운데 오도록 왼쪽을 비웁니다.
   python3 tools/make_cookie.py"""
 import os
 import numpy as np
@@ -23,6 +23,13 @@ out.save('assets/img/cookie.png', optimize=True)
 import subprocess, sys
 subprocess.run([sys.executable, 'tools/paint_cookie.py', 'assets/img/cookie.png', 'assets/img/cookie.png'], check=True)
 out = Image.open('assets/img/cookie.png')
+# 쿠키 몸통(원본 x 155~1165, 쪽지 제외)의 가운데가 그림 가운데 오도록 왼쪽에 빈 자리를 둡니다
+scale = inner / (xs.max() + 1 - xs.min())
+body_c = PAD + ((155 + 1165) / 2 - xs.min()) * scale
+padl = round((out.width - body_c) - body_c)
+wide = Image.new('RGBA', (out.width + padl, out.height), (0, 0, 0, 0))
+wide.alpha_composite(out, (padl, 0))
+out = wide
 out.save('assets/img/cookie.png', optimize=True)
 out.save('assets/img/cookie.webp', quality=88, method=6)
 print('saved', out.size)
