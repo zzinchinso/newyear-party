@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-STOPS = [(0, (26, 30, 72)), (.28, (42, 43, 98)), (.56, (77, 69, 128)), (.8, (126, 88, 127)), (1, (169, 103, 125))]
+STOPS = [(0, (43, 45, 53)), (.22, (69, 70, 79)), (.45, (102, 87, 89)), (.68, (138, 93, 85)), (.86, (174, 95, 73)), (1, (207, 122, 85))]
 
 def dawn(w, h):
     a = np.zeros((h, w, 3), float)
@@ -18,7 +18,7 @@ def dawn(w, h):
                 u = (t - t0) / (t1 - t0); a[y] = np.array(c0) + (np.array(c1) - np.array(c0)) * u; break
     yy, xx = np.mgrid[0:h, 0:w]
     g = np.exp(-(((xx - w / 2) / (w * .45)) ** 2 + ((yy - h * 1.04) / (h * .32)) ** 2))
-    a = a * (1 - g[..., None] * .6) + np.array([255, 210, 150]) * g[..., None] * .6
+    a = a * (1 - g[..., None] * .6) + np.array([244, 163, 120]) * g[..., None] * .6
     return Image.fromarray(np.clip(a, 0, 255).astype('uint8')).convert('RGBA')
 
 og = dawn(1200, 630)

@@ -1,5 +1,5 @@
 /**
- * Mysterious New Year Party — 대기 신청서 받는 곳
+ * Lucky New Year Party — 대기 신청서 받는 곳
  *
  * 하는 일
  *   1. 홈페이지가 보낸 신청서를 '홈페이지 응답' 시트에 한 줄 덧붙입니다.

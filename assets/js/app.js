@@ -1,4 +1,4 @@
-/* Mysterious New Year Party — 대기 신청서 ------------------------------- */
+/* Lucky New Year Party — 대기 신청서 ------------------------------- */
 (function () {
   'use strict';
 

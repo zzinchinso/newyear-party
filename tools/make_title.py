@@ -4,7 +4,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 W, H, SS = 799, 190, 4
 COLOR = (230, 210, 184, 247)
-lines = ['Mysterious', 'New Year Party']
+lines = ['Lucky', 'New Year Party']
 im = Image.new('RGBA', (W * SS, H * SS), (0, 0, 0, 0))
 d = ImageDraw.Draw(im)
 # 두 줄 모두 크리스마스 제목의 대문자 높이(약 86px)에 맞춥니다
