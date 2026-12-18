@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mysterious New Year Party · 대기 신청</title>
+<meta name="description" content="솔로 남녀들의 Mysterious New Year Party. 1~2월 중 열릴 신년회 파티의 대기 신청을 받습니다. 미리 대기 신청하면 참가비 20% 할인.">
+<meta name="theme-color" content="#1E2350">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mysterious New Year Party">
+<meta property="og:description" content="1~2월 중 신년회 파티를 열어요. 지금 대기 신청하면 참가비 20% 할인 · 90~02년생 솔로 남녀">
+<meta property="og:url" content="https://zzinchinso.github.io/newyear-party/">
+<meta property="og:image" content="https://zzinchinso.github.io/newyear-party/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zzinchinso.github.io/newyear-party/">
+
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="artifact-thumbnail" href="assets/img/og.jpg">
+<link rel="preload" href="assets/font/julius-sans-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/nanum-myeongjo-page-400-ea4455af.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/nanum-myeongjo-page-700-589947de.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=12181710">
+</head>
+<body>
+
+<!-- ───────────────────────────────────────────────────────────
+     신청 내용이 저장되는 곳. 배포한 Apps Script 웹 앱 주소로 바꾸면
+     바로 동작합니다. (.../exec 로 끝나는 주소)
+     ─────────────────────────────────────────────────────────── -->
+<script>
+  window.PARTY = {
+    endpoint: "__APPS_SCRIPT_URL__",
+    instagram: "zzinchinso.official"
+  };
+</script>
+
+<a class="skip" href="#apply">대기 신청서로 건너뛰기</a>
+
+<canvas class="snow" id="snow" aria-hidden="true"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
+
+<main>
+
+  <!-- ══════════ 초대장 ══════════ -->
+  <header class="invite" id="top">
+    <span class="invite__tree" aria-hidden="true">
+      <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.2"
+           stroke-linejoin="round" stroke-linecap="round" focusable="false">
+        <path d="M8 17a8 8 0 0 1 16 0"/>
+        <path d="M2 17h28M6 21h20"/>
+        <path d="M16 2v4M5.4 6.4l2.8 2.8M26.6 6.4l-2.8 2.8M1.5 12h3M27.5 12h3"/>
+      </svg>
+    </span>
+
+    <p class="invite__kicker">검증된 솔로 남녀들의</p>
+    <h1 class="invite__title">
+      <img src="assets/img/title.png?v=12181710" width="799" height="190" decoding="async"
+           alt="Mysterious New Year Party">
+    </h1>
+
+    <picture>
+      <source srcset="assets/img/postcard.webp?v=12181710" type="image/webp">
+      <img class="invite__art" src="assets/img/postcard.png?v=12181710" width="720" height="424" decoding="async"
+           alt="반으로 찢어진 겨울 엽서 두 조각. 한쪽에는 눈 덮인 오두막 마을이, 다른 쪽에는 해가 떠오르는 언덕과 눈 쌓인 전나무가 담겨 있습니다">
+    </picture>
+
+    <p class="invite__lead">당신의 반쪽을 찾을 수 있나요?</p>
+
+    <dl class="facts">
+      <div class="facts__row">
+        <div class="fact">
+          <svg class="fact__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v11H2zM2 6h12M5 1v3M11 1v3"/></svg>
+          <dt class="u-hidden">일시</dt><dd>1~2월 중</dd>
+        </div>
+        <div class="fact">
+          <svg class="fact__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c2.8 0 5 2.1 5 4.8 0 3.3-5 9.2-5 9.2S3 9.1 3 5.8C3 3.1 5.2 1 8 1z"/><circle cx="8" cy="5.6" r="1.7"/></svg>
+          <dt class="u-hidden">장소</dt><dd>장소 추후 안내</dd>
+        </div>
+      </div>
+      <div class="facts__row">
+        <div class="fact">
+          <svg class="fact__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/></svg>
+          <dt class="u-hidden">대상</dt><dd>90~02년생 솔로 남녀</dd>
+        </div>
+        <div class="fact fact--price">
+          <svg class="fact__icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4"/><path d="M2 8.5V12c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V8.5"/></svg>
+          <dt class="u-hidden">참가비</dt><dd>참가비 20% 할인</dd>
+        </div>
+      </div>
+    </dl>
+
+    <p class="badges">
+      <span class="badge badge--solid">지금은 대기 신청을 받고 있어요</span>
+    </p>
+  </header>
+
+  <!-- ══════════ 대기 신청 안내 ══════════ -->
+  <section class="wait" aria-labelledby="wait-h">
+    <div class="frame">
+      <div class="frame__in">
+        <h2 class="wait__h" id="wait-h">신년회 파티 대기 신청 안내</h2>
+        <p>1~2월 중에 신년회 파티를 열 예정이에요.</p>
+        <p>지금 미리 대기 신청을 해두시면<br><span class="hl">파티 참가비의 20%를 할인</span>해 드려요.</p>
+        <p>파티가 확정되면 접수하신 번호로<br>파티 신청 안내를 보내드릴게요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 지난 파티 ══════════ -->
+  <section class="note" aria-labelledby="note-h">
+    <h2 class="note__h" id="note-h">지난 빼빼로데이 와인 파티에서<br>6쌍 중 2쌍이 매칭됐어요</h2>
+    <p>새해에는 더 많은 분들과 설레는 신년회 파티를 열어보려고 합니다.</p>
+    <p>좋은 인연을 모시기 위해 신청서를 한 분씩 꼼꼼히 검토한 후<br>개별적으로 연락드릴 예정이에요.</p>
+    <p class="note__ig">
+      지난 파티가 궁금하다면 인스타그램
+      <a href="https://instagram.com/zzinchinso.official" target="_blank" rel="noopener">@zzinchinso.official</a>
+    </p>
+  </section>
+
+  <!-- ══════════ 어떤 사람들이 오는지 ══════════ -->
+    <section class="reassure" aria-labelledby="reassure-h">
+      <div class="bubble">
+        <div class="frame">
+          <div class="frame__in">
+            <h2 class="bubble__q" id="reassure-h">“근데 거기 어떤 사람들이 오는데?”</h2>
+          </div>
+        </div>
+        <svg class="bubble__tail" viewBox="0 0 26 24" width="26" height="24" aria-hidden="true" focusable="false">
+          <path d="M.5.5h25L.5 23.5z" fill="var(--panel)" stroke="var(--hair)" stroke-width="1"/>
+          <path d="M.5 0v23.5L25 .5" fill="none" stroke="var(--panel)" stroke-width="1.6"/>
+          <path d="M.5 0v23.5" fill="none" stroke="var(--hair)" stroke-width="1"/>
+          <path d="M25.5.5.5 23.5" fill="none" stroke="var(--hair)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <span class="reassure__art" aria-hidden="true">
+        <svg viewBox="0 0 140 104" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linejoin="round" stroke-linecap="round" focusable="false">
+          <rect x="8" y="26" width="40" height="56" transform="rotate(-9 28 54)"/>
+          <rect x="92" y="26" width="40" height="56" transform="rotate(9 112 54)"/>
+          <rect x="47" y="16" width="46" height="72"/>
+          <circle cx="70" cy="40" r="8"/>
+          <path d="M57 62c0-7.2 5.8-13 13-13s13 5.8 13 13"/>
+          <path d="M60 73.5 67 80.5 81 67" stroke-width="2"/>
+        </svg>
+      </span>
+
+      <p class="reassure__lead">
+        100건 이상 소개팅 주선 경력이 있는<br>
+        서울대, 고려대 졸업생들이 모은 사람들이에요.
+      </p>
+
+      <p class="creed">‘내 친구에게 소개해 줄 수 있는 사람인가?’</p>
+
+      <p class="reassure__body">
+        비슷한 결의 사람들이 모일 수 있도록<br>
+        100% 승인제로 한 분 한 분 검토하고 초대해요.
+      </p>
+
+      <div class="bubble bubble--next">
+        <div class="frame">
+          <div class="frame__in">
+            <h2 class="bubble__q">“자기 소개 10번 하는 로테이션인가요?”</h2>
+          </div>
+        </div>
+        <svg class="bubble__tail" viewBox="0 0 26 24" width="26" height="24" aria-hidden="true" focusable="false">
+          <path d="M.5.5h25L.5 23.5z" fill="var(--panel)" stroke="var(--hair)" stroke-width="1"/>
+          <path d="M.5 0v23.5L25 .5" fill="none" stroke="var(--panel)" stroke-width="1.6"/>
+          <path d="M.5 0v23.5" fill="none" stroke="var(--hair)" stroke-width="1"/>
+          <path d="M25.5.5.5 23.5" fill="none" stroke="var(--hair)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <p class="reassure__body">
+        그런 진 빠지는 파티는 저희도 딱 질색이에요.<br>
+        지인들과 편안한 모임 분위기를 기반으로,<br>
+        <span class="hl">어색함을 덜 수 있는 히든 미션</span>을 준비했어요.
+      </p>
+
+    </section>
+
+  <!-- ══════════ 신청서 ══════════ -->
+  <section class="apply" id="apply" aria-labelledby="apply-h">
+    <h2 class="apply__h" id="apply-h">대기 신청서</h2>
+    <p class="apply__sub">2분이면 충분해요. <span class="req-mark">*</span> 표시는 꼭 필요한 항목입니다.</p>
+
+    <form id="form" novalidate>
+
+      <!-- ── 01 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">01</span>
+            <span class="chapter__name">기본 정보</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="name">성함 <span class="req-mark">*</span></label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name"
+                 placeholder="홍길동" maxlength="20" required>
+          <p class="err" data-err-for="name"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">성별 <span class="req-mark">*</span></legend>
+          <div class="choices choices--two" role="radiogroup" aria-labelledby="gender-legend">
+            <label class="choice">
+              <input type="radio" name="gender" value="남자" required>
+              <span class="choice__box">남자</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="gender" value="여자" required>
+              <span class="choice__box">여자</span>
+            </label>
+          </div>
+          <p class="err" data-err-for="gender"></p>
+        </fieldset>
+
+        <div class="duo">
+          <div class="field">
+            <label class="label" for="height">키 <span class="req-mark">*</span></label>
+            <input class="input" id="height" name="height" type="text"
+                   inputmode="numeric" placeholder="165cm" maxlength="10" required>
+            <p class="err" data-err-for="height"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="age">나이 <span class="req-mark">*</span></label>
+            <input class="input" id="age" name="age" type="text"
+                   placeholder="97년생" maxlength="12" required>
+            <p class="err" data-err-for="age"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 02 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">02</span>
+            <span class="chapter__name">당신을 소개해 주세요</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="job">하시는 일 <span class="req-mark">*</span></label>
+          <input class="input" id="job" name="job" type="text"
+                 placeholder="쿠팡 개발자" maxlength="40" required>
+          <p class="err" data-err-for="job"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="edu">최종 학력 <span class="req-mark">*</span></label>
+          <input class="input" id="edu" name="edu" type="text"
+                 placeholder="한양대 경영학과" maxlength="40" required>
+          <p class="err" data-err-for="edu"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="mbti">MBTI <span class="req-mark">*</span></label>
+          <input class="input input--short" id="mbti" name="mbti" type="text"
+                 placeholder="ENFP" maxlength="8" required>
+          <p class="err" data-err-for="mbti"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="about">자기소개 및 이상형 <span class="req-mark">*</span></label>
+          <p class="hint">어떤 사람인지, 어떤 사람을 만나고 싶은지 편하게 적어주세요.</p>
+          <textarea class="input input--area" id="about" name="about" rows="5"
+                    placeholder="책임감이 강하고 강아지상 여성을 좋아해요" maxlength="1000" required></textarea>
+          <p class="counter"><span data-count-for="about">0</span> / 1000</p>
+          <p class="err" data-err-for="about"></p>
+        </div>
+      </div>
+
+      <!-- ── 03 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">03</span>
+            <span class="chapter__name">연락처와 사진</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="phone">핸드폰 번호 <span class="req-mark">*</span></label>
+          <p class="hint">파티가 확정되면 이 번호로 신청 안내를 보내드려요.</p>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="numeric"
+                 autocomplete="tel" placeholder="010-1234-5678" maxlength="13" required>
+          <p class="err" data-err-for="phone"></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="insta">인스타그램 아이디 <span class="opt-mark">선택</span></label>
+          <div class="prefixed">
+            <span class="prefixed__at" aria-hidden="true">@</span>
+            <input class="input input--prefixed" id="insta" name="insta" type="text"
+                   placeholder="zzinchinso.official" maxlength="40" autocapitalize="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="photo-label">개인 사진 / 셀카 <span class="opt-mark">선택</span></span>
+          <p class="hint">사진을 첨부하면 초대 가능성이 높아져요. 운영진만 확인하며 외부에 공개되지 않습니다. 평소 소개팅에 보내는 사진으로 편하게 올려주세요.</p>
+
+          <input id="photo" name="photo" type="file" accept="image/*" multiple class="u-file" aria-labelledby="photo-label">
+          <label class="drop" for="photo" id="drop">
+            <span class="drop__art" aria-hidden="true">
+              <svg viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.6"
+                   stroke-linejoin="round" stroke-linecap="round" focusable="false">
+                <rect x="8" y="17" width="76" height="45"/>
+                <path d="M8 17 46 45 84 17"/>
+                <circle cx="46" cy="45" r="5.5"/>
+                <circle cx="103" cy="32" r="6"/>
+                <path d="M103 38v24M103 52h7M103 58h5"/>
+              </svg>
+            </span>
+            <span class="drop__text">사진 고르기</span>
+            <span class="drop__sub">JPG · PNG · HEIC · 최대 3장</span>
+          </label>
+
+          <ul class="shots" id="shots" hidden></ul>
+          <p class="err" data-err-for="photo"></p>
+        </div>
+      </div>
+
+      <!-- ── 04 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">04</span>
+            <span class="chapter__name">마지막으로</span>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">신년회 파티를 어디서 알게 되셨나요?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="source" value="인스타그램"><span class="choice__box">인스타그램</span></label>
+            <label class="choice"><input type="radio" name="source" value="블라인드"><span class="choice__box">블라인드</span></label>
+            <label class="choice"><input type="radio" name="source" value="학교 커뮤니티"><span class="choice__box">학교 커뮤니티</span></label>
+            <label class="choice"><input type="radio" name="source" value="지인 추천"><span class="choice__box">지인 추천</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="referrer">추천인 <span class="opt-mark">선택</span></label>
+          <p class="hint">번호나 이름 중 편하신 대로 적어주세요. 추천해 주신 분께 리워드를 보내드립니다.</p>
+          <input class="input" id="referrer" name="referrer" type="text"
+                 placeholder="010-1234-5678 또는 홍길동" maxlength="40" autocomplete="off">
+          <p class="err" data-err-for="referrer"></p>
+        </div>
+      </div>
+
+      <p class="privacy">
+        작성해 주신 개인정보는 운영진만 확인하며, 참가자 검토 및 행사 운영 목적으로만 사용됩니다.
+        외부에 공개되지 않으며, 이용 목적 달성 후 즉시 파기되니 안심하고 작성해 주세요.
+      </p>
+
+      <p class="formerr" id="formerr" hidden role="alert"></p>
+
+      <button class="send" type="submit" id="send">
+        <span class="send__face">
+          <span class="send__label">대기 신청하기</span>
+        </span>
+      </button>
+
+      <p class="afterword">파티가 확정되면 적어주신 번호로 신청 안내를 보내드려요.</p>
+    </form>
+  </section>
+
+  <!-- ══════════ 보낸 뒤 ══════════ -->
+  <section class="done" id="done" hidden aria-live="polite">
+    <span class="done__art" aria-hidden="true">
+      <svg viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linejoin="round" stroke-linecap="round" focusable="false">
+        <rect x="8" y="17" width="76" height="45"/>
+        <path d="M8 17 46 45 84 17"/>
+        <circle cx="46" cy="45" r="5.5"/>
+        <circle cx="103" cy="32" r="6"/>
+        <path d="M103 38v24M103 52h7M103 58h5"/>
+      </svg>
+    </span>
+    <h2 class="done__h">대기 신청이 잘 접수되었어요</h2>
+    <p class="done__body">
+      신년회 파티가 확정되면<br>
+      <strong id="doneTail">적어주신 번호로</strong> 신청 안내를 보내드릴게요.
+    </p>
+    <div class="frame done__card">
+      <div class="frame__in">
+        <p class="done__when">1~2월 중 · 신년회 파티</p>
+        <p class="done__count">대기 신청 혜택 · 참가비 20% 할인</p>
+      </div>
+    </div>
+    <a class="done__ig" href="https://instagram.com/zzinchinso.official" target="_blank" rel="noopener">
+      파티 소식 보러 가기 @zzinchinso.official
+    </a>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="foot__tree" aria-hidden="true">
+    <svg viewBox="0 0 32 24" focusable="false">
+      <path d="M8 17a8 8 0 0 1 16 0"/><path d="M2 17h28M6 21h20"/>
+      <path d="M16 2v4M5.4 6.4l2.8 2.8M26.6 6.4l-2.8 2.8"/>
+    </svg>
+  </span>
+  <p>
+    Mysterious New Year Party · 문의는 인스타그램
+    <a href="https://instagram.com/zzinchinso.official" target="_blank" rel="noopener">@zzinchinso.official</a> DM으로
+  </p>
+</footer>
+
+<script src="assets/js/app.js?v=12181710"></script>
+<script src="assets/js/snow.js?v=12181710"></script>
+</body>
+</html>
